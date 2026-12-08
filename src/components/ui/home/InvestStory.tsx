@@ -1,11 +1,34 @@
 import Reveal from '@/components/ui/home/Reveal';
 import { appCutouts, appScreens } from '@/assets/appScreens';
 
-/** Introduce investing for beginners and explain the current practice option. */
+/**
+ * Introduce investing for beginners and explain the current practice option.
+ *
+ * Leads with whose account it is (owner, 2026-12-08, after comparing Atlas Trade
+ * AI's site): the investor connects a brokerage account they own, at a regulated
+ * stockbroker that holds the money; Revridge is the app on top. Alpaca is named
+ * once, with what it is, because most visitors have never heard of it. Every
+ * claim here is one PRODUCT.md already makes: Alpaca opens and holds the account,
+ * view and trading permissions are granted separately, Revridge never asks for
+ * the Alpaca password, and live trading is not available yet.
+ */
 const steps = [
-  { title: 'Explore a U.S. stock', copy: 'Learn about supported securities before making a decision.' },
-  { title: 'Learn as you go', copy: 'Build your understanding before choosing what to do next.' },
-  { title: 'Try it out', copy: 'Place a practice order and follow its progress.' },
+  {
+    title: 'Open your own brokerage account',
+    copy: 'Sign up with Alpaca, a regulated U.S. stockbroker. Alpaca checks your identity and holds your money and shares. Revridge never does.',
+  },
+  {
+    title: 'Connect it to Revridge',
+    copy: 'Approve the connection on Alpaca\'s own page. You choose whether Revridge can only view your account or also place orders. Revridge never sees your password.',
+  },
+  {
+    title: 'Learn and research',
+    copy: 'Explore U.S. stocks in plain language and learn as you go, before deciding anything.',
+  },
+  {
+    title: 'Practise first',
+    copy: 'Place practice orders with virtual money and follow each one. Every order is yours to confirm.',
+  },
 ];
 
 export default function InvestStory() {
@@ -19,10 +42,10 @@ export default function InvestStory() {
         <div>
           <Reveal>
             <h2 id="invest-title" className="display-lg max-w-[12ch] text-white">
-              Explore U.S. investing, <span className="text-[#CAF300]">step by step.</span>
+              Your account. Your money. <span className="text-[#CAF300]">Your call.</span>
             </h2>
             <p className="lead-copy mt-6 max-w-[44ch] text-white/75">
-              Explore U.S. stocks and practise with virtual money. Live investing is not available yet.
+              Revridge connects to a brokerage account you own, so your money stays with a regulated U.S. stockbroker, never with us. Start with practice money; real-money investing is not available yet.
             </p>
           </Reveal>
 

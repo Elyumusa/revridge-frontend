@@ -18,14 +18,14 @@ export default function AboutAlpaca() {
             About Alpaca
           </h2>
           <p className="mt-5 text-base leading-7 text-[color:var(--muted-ink)]">
-            U.S. investing in Revridge runs on Alpaca Connect. Your brokerage
-            account is opened and held with Alpaca Securities LLC, member
-            FINRA/SIPC, which handles identity checks, funding, order execution,
-            and custody.
+            Alpaca is the U.S. stockbroker behind U.S. investing in Revridge.
+            Your brokerage account is opened and held in your name with Alpaca
+            Securities LLC, member FINRA/SIPC, which handles identity checks,
+            funding, order execution, and custody.
           </p>
           <p className="mt-4 text-base leading-7 text-[color:var(--muted-ink)]">
             Revridge is not a broker or an investment adviser and never holds
-            your money or shares. It reaches your Alpaca account only with the
+            your money or shares. It reaches your brokerage account only with the
             permissions you grant, and you can disconnect it at any time.
           </p>
           <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">

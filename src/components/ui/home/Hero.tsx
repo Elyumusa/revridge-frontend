@@ -38,7 +38,7 @@ export default function Hero() {
             Learn. Invest. <span className="text-[#CAF300]">Grow.</span>
           </h1>
           <p className="lead-copy mt-6 max-w-[40ch] text-white/80">
-            Build wealth beyond borders. Learn the basics, plan for your goals, and explore investing at your own pace.
+            Build wealth beyond borders. Learn the basics, plan for your goals, and practise investing through your own brokerage account, at your own pace.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
