@@ -208,7 +208,7 @@
       linear-gradient(180deg, #00322d 0%, #004b44 100%); }
   .page-hero h1 { color: #fff; font-size: clamp(2.6rem, 6vw, 5.2rem); font-weight: 660; line-height: .96; letter-spacing: -.045em; max-width: 18ch; text-wrap: balance; }
   .page-hero p, .page-hero .section-copy, .page-hero .text-muted-foreground { color: rgba(255,255,255,.76); }
-  .page-hero a:not(.pill-btn):not(.store-action) { color: var(--brand-lime); }
+  .page-hero a:not(.pill-btn):not(.store-action):not(.store-badge) { color: var(--brand-lime); }
   /* A rounded, floated version of the plain section for legal/FAQ copy. */
   .page-hero .store-action--filled, .page-hero .store-action { background: #fff; color: var(--brand-teal-deep); border-color: #fff; }
   .page-hero .store-action:hover, .page-hero .store-action--filled:hover { background: var(--brand-lime); border-color: var(--brand-lime); color: var(--brand-teal-deep); }

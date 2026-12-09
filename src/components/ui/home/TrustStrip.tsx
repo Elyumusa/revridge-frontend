@@ -1,36 +1,34 @@
-import { BookOpen, Goal, Play } from 'lucide-react';
-import { AppleMark } from '@/components/ui/StoreMarks';
 import Reveal from '@/components/ui/home/Reveal';
 
-/**
- * The proof row under the hero. Every item is a verifiable product fact —
- * PRODUCT.md rules out customer counts, ratings, awards, and partner names
- * until they are confirmed, so this row must not grow any.
- */
+/** Product availability and the two ways to get started, in an editorial rail. */
 const facts = [
-  { title: 'Live on Google Play', detail: 'Android, available now', icon: <Play size={22} fill="currentColor" /> },
-  { title: 'iOS public beta', detail: 'Join through TestFlight', icon: <AppleMark size={23} /> },
-  { title: 'Learn at your pace', detail: 'Clear lessons for every starting point', icon: <BookOpen size={23} /> },
-  { title: 'Plan for your goals', detail: 'Keep your next steps in view', icon: <Goal size={23} /> },
+  { title: 'Live on Google Play', detail: 'Android, available now' },
+  { title: 'iOS public beta', detail: 'Join through TestFlight' },
+  { title: 'Learn at your pace', detail: 'Clear lessons for every starting point' },
+  { title: 'Plan for your goals', detail: 'Keep your next steps in view' },
 ];
 
 export default function TrustStrip() {
   return (
-    <section className="bg-white py-16 md:py-20" aria-label="Revridge at a glance">
-      <div className="site-container">
-        <Reveal>
-          <p className="text-center text-base text-[color:var(--meta-ink)]">
+    <section className="bg-white py-16 md:py-20" aria-labelledby="revridge-at-a-glance">
+      <div className="site-container grid items-start gap-10 lg:grid-cols-[minmax(0,0.91fr)_minmax(0,1.09fr)] lg:gap-14">
+        <Reveal className="pt-2">
+          <span className="mb-8 block h-1 w-[34px] bg-[color:var(--brand-lime)]" aria-hidden="true" />
+          <h2
+            id="revridge-at-a-glance"
+            className="max-w-[20ch] text-[clamp(1.75rem,3.2vw,2.625rem)] font-[680] leading-[1.07] tracking-[-0.035em]"
+          >
             One app for learning, planning, investing, and tracking what you build
-          </p>
+          </h2>
         </Reveal>
-        <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
-          {facts.map(({ title, detail, icon }, index) => (
-            <Reveal key={title} delay={index * 0.08} className="flex flex-col items-center text-center">
-              <span className="grid h-14 w-14 place-items-center rounded-full bg-[#F5F7F6] text-[#004B44]">
-                {icon}
-              </span>
-              <h3 className="mt-4 text-lg font-[680] tracking-[-.02em]">{title}</h3>
-              <p className="mt-1 text-sm text-[color:var(--meta-ink)]">{detail}</p>
+
+        <div className="border-t border-[#BFCAC5]">
+          {facts.map(({ title, detail }, index) => (
+            <Reveal key={title} delay={index * 0.08}>
+              <div className="grid gap-1 border-b border-[color:var(--line)] py-[18px] transition-[padding-left,color] duration-200 hover:pl-2 hover:text-[color:var(--brand-teal)] sm:grid-cols-[minmax(0,1fr)_minmax(0,0.88fr)] sm:items-baseline sm:gap-5">
+                <h3 className="text-lg font-[680] leading-[1.22] tracking-[-0.025em]">{title}</h3>
+                <p className="text-sm leading-[1.4] text-[color:var(--muted-ink)]">{detail}</p>
+              </div>
             </Reveal>
           ))}
         </div>

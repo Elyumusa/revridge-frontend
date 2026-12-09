@@ -1,10 +1,8 @@
-import { Play } from "lucide-react";
 import Footer from "@/components/ui/home/Footer";
 import HowExecutionWorks from "@/components/ui/home/HowExecutionWorks";
-import { AppleMark } from "@/components/ui/StoreMarks";
+import StoreButton from "@/components/ui/StoreButton";
 import Reveal from "@/components/ui/home/Reveal";
 import { appCutouts, appScreens } from "@/assets/appScreens";
-import { PLAY_STORE_URL, TESTFLIGHT_URL } from "@/lib/storeLinks";
 
 // The waitlist modal below (email capture -> /email_list/) is retired now that
 // the iOS beta is public on TestFlight, but kept commented rather than deleted
@@ -196,27 +194,8 @@ export default function DownloadAppPage() {
                 and practise with virtual money through Alpaca Connect.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <a
-                  className="pill-btn pill-btn--white"
-                  href={PLAY_STORE_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Play size={19} />
-                  Get Android
-                </a>
-                {/* Was a button opening the waitlist modal (see the commented
-                    block above); the beta is public now, so this links
-                    straight to TestFlight. */}
-                <a
-                  className="pill-btn pill-btn--white"
-                  href={TESTFLIGHT_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <AppleMark size={19} />
-                  Get iOS Beta
-                </a>
+                <StoreButton store="google" size="large" />
+                <StoreButton store="apple" size="large" />
               </div>
               <p className="mt-5 text-sm">
                 Android is available now. iOS is in beta.

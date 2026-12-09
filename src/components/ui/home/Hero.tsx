@@ -1,9 +1,8 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { BookOpen, Play, Target } from 'lucide-react';
-import { AppleMark } from '@/components/ui/StoreMarks';
+import { BookOpen, Target } from 'lucide-react';
+import StoreButton from '@/components/ui/StoreButton';
 import { appCutouts, appScreens } from '@/assets/appScreens';
-import { PLAY_STORE_URL, TESTFLIGHT_URL } from '@/lib/storeLinks';
 import HeroBackdrop from '@/components/ui/home/HeroBackdrop';
 
 /**
@@ -41,24 +40,8 @@ export default function Hero() {
             Build wealth beyond borders. Learn the basics, plan for your goals, and practise investing through your own brokerage account, at your own pace.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
-              className="pill-btn pill-btn--white"
-              href={PLAY_STORE_URL}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Play size={17} fill="currentColor" /> Get Android
-            </a>
-            {/* Was a NavLink to /download that opened a waitlist modal; the
-                beta is public now, so this goes straight to TestFlight. */}
-            <a
-              className="pill-btn pill-btn--white"
-              href={TESTFLIGHT_URL}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <AppleMark size={18} /> Get iOS Beta
-            </a>
+            <StoreButton store="google" />
+            <StoreButton store="apple" />
           </div>
         </motion.div>
       </div>

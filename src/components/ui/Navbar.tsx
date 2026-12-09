@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
-import { Menu, Play, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import Logo from "@/assets/images/logo_no_background.png";
-import { AppleMark } from "@/components/ui/StoreMarks";
-import { PLAY_STORE_URL, TESTFLIGHT_URL } from "@/lib/storeLinks";
+import StoreButton from "@/components/ui/StoreButton";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -90,26 +89,8 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <a
-            href={PLAY_STORE_URL}
-            target="_blank"
-            rel="noreferrer"
-            className={cn("pill-btn pill-btn--sm", onHero ? "pill-btn--white" : "pill-btn--teal")}
-          >
-            <Play size={15} fill="currentColor" />
-            Android
-          </a>
-          {/* Was a NavLink to /download that opened a waitlist modal; the beta
-              is public now, so this goes straight to TestFlight. */}
-          <a
-            href={TESTFLIGHT_URL}
-            target="_blank"
-            rel="noreferrer"
-            className={cn("pill-btn pill-btn--sm", onHero ? "pill-btn--white" : "pill-btn--teal")}
-          >
-            <AppleMark size={16} />
-            iOS Beta
-          </a>
+          <StoreButton store="google" size="compact" />
+          <StoreButton store="apple" size="compact" />
         </div>
 
         <button
@@ -142,26 +123,9 @@ export default function Navbar() {
                 {item.label}
               </NavLink>
             ))}
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              <a
-                href={PLAY_STORE_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="pill-btn pill-btn--teal"
-              >
-                <Play size={16} fill="currentColor" />
-                Android
-              </a>
-              <a
-                href={TESTFLIGHT_URL}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => setOpen(false)}
-                className="pill-btn pill-btn--teal"
-              >
-                <AppleMark size={17} />
-                iOS Beta
-              </a>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <StoreButton store="google" size="compact" onClick={() => setOpen(false)} />
+              <StoreButton store="apple" size="compact" onClick={() => setOpen(false)} />
             </div>
           </div>
         </nav>

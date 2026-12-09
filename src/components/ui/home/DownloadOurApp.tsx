@@ -1,8 +1,6 @@
-import { Play } from "lucide-react";
-import { AppleMark } from "@/components/ui/StoreMarks";
+import StoreButton from "@/components/ui/StoreButton";
 import Reveal from "@/components/ui/home/Reveal";
 import { appCutouts, appScreens } from "@/assets/appScreens";
-import { PLAY_STORE_URL, TESTFLIGHT_URL } from "@/lib/storeLinks";
 
 /** Closing call to action: one rounded teal stage, text on the left, and two
  *  handsets standing directly on the teal. They are transparent cutouts — the
@@ -26,24 +24,8 @@ export default function DownloadOurApp() {
               </p>
               <p className="mt-3 text-sm text-white/70">App screens and prices are illustrative.</p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <a
-                  href={PLAY_STORE_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="pill-btn pill-btn--white"
-                >
-                  <Play size={17} fill="currentColor" /> Get Android
-                </a>
-                {/* Was a NavLink to /download that opened a waitlist modal; the
-                    beta is public now, so this goes straight to TestFlight. */}
-                <a
-                  href={TESTFLIGHT_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="pill-btn pill-btn--white"
-                >
-                  <AppleMark size={18} /> Get iOS Beta
-                </a>
+                <StoreButton store="google" size="large" />
+                <StoreButton store="apple" size="large" />
               </div>
             </div>
 
